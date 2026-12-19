@@ -270,3 +270,47 @@ PermutationUnorderedSet Sym::FindGeneratedSubgroup(const PermutationUnorderedSet
 
     return subgroup;
 }
+
+// -------------------------------------------------------------------------------------------------
+DisjointCycleCounts Sym::CountDisjointCycles(const Permutation& permutation)
+{
+    Sym::ValidatePermutation(permutation);
+
+    DisjointCycleCounts cycleCounts;
+    std::unordered_set<std::uint32_t> numsFound;
+
+    // Traverse each disjoint cycle in the permutation
+    for (std::uint32_t currNum = 1; currNum <= permutation.size(); currNum++)
+    {
+        // If this number has already been seen in some cycle, skip.
+        if (numsFound.find(currNum) != numsFound.end())
+        {
+            continue;
+        }
+
+        // Traverse through the cycle that currNum is a part of
+        std::uint32_t cycleStart = currNum;
+        std::size_t cycleLength = 0;
+
+        do
+        {
+            // Since this is a set, if this number has already been encountered, inserting again is a no-op
+            numsFound.insert(currNum);
+
+            currNum = permutation[currNum - 1];
+
+            if (cycleLength > permutation.size())
+            {
+                throw std::exception("Iterated too many times.");
+            }
+
+            cycleLength++;
+        } while (currNum != cycleStart);
+
+        const auto& iter = cycleCounts.find(cycleLength);
+        std::size_t oldValue = (iter == cycleCounts.end()) ? 0 : iter->second;
+        cycleCounts.insert(cycleLength, ++oldValue);
+    }
+
+    return cycleCounts;
+}

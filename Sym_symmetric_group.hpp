@@ -31,4 +31,6 @@ namespace Sym
     void ValidatePermutation(const Permutation& permutation);
 
     PermutationUnorderedSet FindGeneratedSubgroup(const PermutationUnorderedSet& subset);
+
+    DisjointCycleCounts CountDisjointCycles(const Permutation& permutation);
 }

@@ -1,6 +1,6 @@
 /*
     Author: Ryan Patrick
-    Timestamp: Jun-26-2025
+    Timestamp: 26-Jun-2025
     Purpose: Type declarations for the core code
  */
 
@@ -8,6 +8,8 @@
 
 #include <cstdint>
 #include <functional>
+#include <map>
+#include <set>
 #include <vector>
 #include <unordered_set>
 
@@ -43,4 +45,13 @@ namespace Sym
 	};
 
 	using PermutationUnorderedSet = std::unordered_set<Permutation, PermutationHash>;
+
+	using DisjointCycleCounts = std::map<std::size_t, std::size_t>;
+
+	struct PermutationLess
+	{
+		bool operator()(const Permutation& left, const Permutation& right);
+	};
+
+	using PermutationSet = std::set<Permutation, PermutationLess>;
 }
