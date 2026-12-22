@@ -278,7 +278,7 @@ DisjointCycleCounts Sym::CountDisjointCycles(const Permutation& permutation)
 
     DisjointCycleCounts cycleCounts;
     std::unordered_set<std::uint32_t> numsFound;
-
+          
     // Traverse each disjoint cycle in the permutation
     for (std::uint32_t currNum = 1; currNum <= permutation.size(); currNum++)
     {
@@ -309,7 +309,7 @@ DisjointCycleCounts Sym::CountDisjointCycles(const Permutation& permutation)
 
         const auto& iter = cycleCounts.find(cycleLength);
         std::size_t oldValue = (iter == cycleCounts.end()) ? 0 : iter->second;
-        cycleCounts.insert(cycleLength, ++oldValue);
+        cycleCounts.insert({ cycleLength, ++oldValue });
     }
 
     return cycleCounts;
