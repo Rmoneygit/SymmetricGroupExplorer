@@ -11,29 +11,35 @@
 // -------------------------------------------------------------------------------------------------
 size_t sumCycleCount(Sym::DisjointCycleCounts cycleCounts)
 {
-    size_t sum;
-    for (const auto& iter = cycleCounts.begin(); iter != cycleCounts.end(); ++iter)
+    size_t sum = 0;
+    for (const auto& entry: cycleCounts)
     {
-        sum = sum + iter->second;
+        sum = sum + entry.second;
     }
 
     return sum;
 }
 
 // -------------------------------------------------------------------------------------------------
-bool Sym::PermutationLess::operator()(const Permutation& left, const Permutation& right)
+bool Sym::PermutationLess::operator()(const Permutation& left, const Permutation& right) const
 {
     DisjointCycleCounts leftCycleCounts = CountDisjointCycles(left);
     DisjointCycleCounts rightCycleCounts = CountDisjointCycles(right);
 
-    // If left has fewer disjoint cycles than right
-    if (sumCycleCount(leftCycleCounts) < sumCycleCount(rightCycleCounts))
-        return true;
+    const size_t leftCycleCount = sumCycleCount(leftCycleCounts);
+    const size_t rightCycleCount = sumCycleCount(rightCycleCounts);
 
-    // The keys of std::map are sorted in ascending order
+    // If left has fewer disjoint cycles than right
+    if (leftCycleCount != rightCycleCount)
+        return leftCycleCount < rightCycleCount;
+
+    // The keys of std::map are sorted in ascending order. So the largest key,
+    // and therefore the longest cycles, is at the end of the map. So use "reverse iterator"
     const size_t longestCycleInLeft = leftCycleCounts.rbegin()->first;
     const size_t longestCycleInRight = rightCycleCounts.rbegin()->first;
 
-    if (longestCycleInLeft < longestCycleInRight)
-        return true;
+    if (longestCycleInLeft != longestCycleInRight)
+        return longestCycleInLeft < longestCycleInRight;
+
+    return left < right;
 }

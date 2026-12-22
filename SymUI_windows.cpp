@@ -26,6 +26,7 @@
 #include <cstdint>
 #include <cstring>
 #include <iostream>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -639,14 +640,15 @@ void SymUI::SubgroupsWindow(bool& showWindow)
         {
             std::vector<std::string> cycleNotationStrings;
             Sym::SplitCommaSeperatedString(rawGeneratorInput, cycleNotationStrings);
-            Sym::PermutationUnorderedSet permutations(cycleNotationStrings.size());
+            Sym::PermutationSet permutations;
             for (std::size_t i = 0; i < cycleNotationStrings.size(); ++i)
             {
-                permutations.insert(Sym::ProcessCycleNotationInput(cycleNotationStrings.at(i).c_str()));
+                const Sym::Permutation perm = Sym::ProcessCycleNotationInput(cycleNotationStrings.at(i).c_str());
+                permutations.insert(perm);
             }
 
             Sym::ResizeAllToMax(permutations);
-            Sym::PermutationUnorderedSet subgroup = Sym::FindGeneratedSubgroup(permutations);
+            Sym::PermutationSet subgroup = Sym::FindGeneratedSubgroup(permutations);
 
             generatedSubgroupStr = "{ ";
             std::size_t iteration = 1;

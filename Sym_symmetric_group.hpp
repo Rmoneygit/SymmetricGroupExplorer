@@ -30,7 +30,7 @@ namespace Sym
 
     void ValidatePermutation(const Permutation& permutation);
 
-    PermutationUnorderedSet FindGeneratedSubgroup(const PermutationUnorderedSet& subset);
+    PermutationSet FindGeneratedSubgroup(const PermutationSet& subset);
 
     DisjointCycleCounts CountDisjointCycles(const Permutation& permutation);
 }

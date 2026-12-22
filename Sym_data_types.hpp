@@ -58,7 +58,7 @@ namespace Sym
 
 	struct PermutationLess
 	{
-		bool operator()(const Permutation& left, const Permutation& right);
+		bool operator()(const Permutation& left, const Permutation& right) const;
 	};
 
 	using PermutationSet = std::set<Permutation, PermutationLess>;
