@@ -9,6 +9,7 @@ find_package(imgui CONFIG REQUIRED)
 find_package(cpptrace CONFIG REQUIRED)
 find_package(FLEX REQUIRED)
 find_package(BISON REQUIRED)
+find_package(GTest REQUIRED)
 
 # Set the specific ImGui version to use
 set(IMGUI_VERSION_TAG "v1.91.8")
@@ -60,7 +61,7 @@ add_executable(SymmetricGroupExplorer "SymmetricGroupExplorer_main.cpp"
                   ${BISON_CycleNotationParser_OUTPUTS}
               )
 
-target_link_libraries(SymmetricGroupExplorer PRIVATE imgui::imgui cpptrace::cpptrace)
+target_link_libraries(SymmetricGroupExplorer PRIVATE imgui::imgui cpptrace::cpptrace gtest::gtest)
 
 # Add include directories for ImGui backends
 target_include_directories(SymmetricGroupExplorer PRIVATE
@@ -96,5 +97,26 @@ add_custom_command(TARGET SymmetricGroupExplorer POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/assets"
         "$<TARGET_FILE_DIR:SymmetricGroupExplorer>/assets"
 )
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_executable(SymTest
+        "test/PermutationOrdering.cpp"
+        "Sym_data_types.cpp"
+        "Sym_symmetric_group.cpp"
+    )
+
+    target_link_libraries(SymTest PRIVATE GTest::gtest_main)
+
+    include(GoogleTest)
+    gtest_discover_tests(SymTest)
+
+    # Add include directories
+    target_include_directories(SymTest PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_BINARY_DIR}
+    )
+endif()
 
 message("CMAKE_BINARY_DIR: ${CMAKE_BINARY_DIR}")

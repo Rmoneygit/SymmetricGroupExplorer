@@ -11,7 +11,8 @@ class SymmetricGroupExplorerConan(ConanFile):
     requires = (
         "imgui/1.91.8",
         "cpptrace/1.0.4",
-        "winflexbison/2.5.25"
+        "winflexbison/2.5.25",
+        "gtest/1.18.0"
     )
 
     def generate(self):
