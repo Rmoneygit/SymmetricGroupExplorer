@@ -312,9 +312,11 @@ DisjointCycleCounts Sym::CountDisjointCycles(const Permutation& permutation)
         if (cycleLength == 1)
             continue;
 
-        const auto& iter = cycleCounts.find(cycleLength);
-        std::size_t oldValue = (iter == cycleCounts.end()) ? 0 : iter->second;
-        cycleCounts.insert({ cycleLength, ++oldValue });
+        // Since we encountered a cycle of length n, increment the recorded amount of n-cycles by 1
+        // try_emplace creates an entry with value 0 if it's not there yet. If the entry is already there,
+        // it does nothing but still returns an iterator.
+        const auto [iter, inserted] = cycleCounts.try_emplace(cycleLength, 0);
+        ++iter->second;
     }
 
     return cycleCounts;

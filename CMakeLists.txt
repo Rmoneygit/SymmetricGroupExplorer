@@ -103,9 +103,9 @@ include(CTest)
 if(BUILD_TESTING)
     add_executable(SymTest
         "test/PermutationOrdering.cpp"
+        "test/SymmetricGroup.cpp"
         "Sym_data_types.cpp"
-        "Sym_symmetric_group.cpp"
-    )
+        "Sym_symmetric_group.cpp")
 
     target_link_libraries(SymTest PRIVATE GTest::gtest_main)
 
