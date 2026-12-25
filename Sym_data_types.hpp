@@ -9,7 +9,6 @@
 #include <compare>
 #include <cstdint>
 #include <functional>
-#include <map>
 #include <set>
 #include <vector>
 #include <unordered_set>
@@ -56,16 +55,6 @@ namespace Sym
 	};
 
 	using PermutationUnorderedSet = std::unordered_set<Permutation, PermutationHash>;
-
-	// Represents [cycle length] ---> [number of cycles of length n]
-	// 
-	// Example:
-	// 2 --> 4
-	// 3 --> 1
-	// 4 --> 9
-	// 
-	// This means the permutation has four 2-cycles, one 3-cycle, and nine 4-cycles
-	using DisjointCycleCounts = std::map<std::size_t, std::size_t>;
 
 	struct PermutationLess
 	{

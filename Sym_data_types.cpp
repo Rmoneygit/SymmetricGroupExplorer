@@ -9,38 +9,33 @@
 #include "Sym_symmetric_group.hpp"
 
 // -------------------------------------------------------------------------------------------------
-size_t sumCycleCount(const Sym::DisjointCycleCounts& cycleCounts)
+static std::size_t longestCycleLength(const Sym::DisjointCycles& cycles)
 {
-    size_t sum = 0;
-    for (const auto& entry: cycleCounts)
+    std::size_t longest = 0;
+    for (const Sym::Cycle& cycle : cycles)
     {
-        sum = sum + entry.second;
+        if (cycle.elements.size() > longest)
+            longest = cycle.elements.size();
     }
 
-    return sum;
+    return longest;
 }
 
 // -------------------------------------------------------------------------------------------------
 bool Sym::PermutationLess::operator()(const Permutation& left, const Permutation& right) const
 {
-    DisjointCycleCounts leftCycleCounts = CountDisjointCycles(left);
-    DisjointCycleCounts rightCycleCounts = CountDisjointCycles(right);
+    const DisjointCycles leftCycles = GetDisjointCycles(left);
+    const DisjointCycles rightCycles = GetDisjointCycles(right);
 
-    const size_t leftCycleCount = sumCycleCount(leftCycleCounts);
-    const size_t rightCycleCount = sumCycleCount(rightCycleCounts);
+    if (leftCycles.size() != rightCycles.size())
+        return leftCycles.size() < rightCycles.size();
 
-    // If left has fewer disjoint cycles than right
-    if (leftCycleCount != rightCycleCount)
-        return leftCycleCount < rightCycleCount;
-
-    // The keys of std::map are sorted in ascending order. So the largest key,
-    // and therefore the longest cycle, is at the end of the map. So use "reverse iterator"
-    const size_t longestCycleInLeft = leftCycleCounts.empty() ? 0 : leftCycleCounts.rbegin()->first;
-    const size_t longestCycleInRight = rightCycleCounts.empty() ? 0 : rightCycleCounts.rbegin()->first;
+    const std::size_t longestCycleInLeft = longestCycleLength(leftCycles);
+    const std::size_t longestCycleInRight = longestCycleLength(rightCycles);
 
     if (longestCycleInLeft != longestCycleInRight)
         return longestCycleInLeft < longestCycleInRight;
 
-    // Compare cycles in notation order, comparing their elements numerically.
-    return GetDisjointCycles(left) < GetDisjointCycles(right);
+    // Compare cycle elements numerically in canonical notation order.
+    return leftCycles < rightCycles;
 }

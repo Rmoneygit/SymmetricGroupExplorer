@@ -8,14 +8,12 @@
 #include <gtest/gtest.h>
 
  // -------------------------------------------------------------------------------------------------
-TEST(CountDisjointCycles, DoubleSwap)
+TEST(GetDisjointCycles, DoubleSwap)
 {
     const Sym::Permutation doubleSwap{ 2, 1, 4, 3 }; // Cycle notation: (1 2)(3 4)
-    const Sym::DisjointCycleCounts expectedCounts = { { 2, 2 } };
+    const Sym::DisjointCycles expected{ Sym::Cycle{ { 1, 2 } }, Sym::Cycle{ { 3, 4 } } };
 
-    const Sym::DisjointCycleCounts counts = Sym::CountDisjointCycles(doubleSwap);
-
-    EXPECT_EQ(expectedCounts, counts);
+    EXPECT_EQ(expected, Sym::GetDisjointCycles(doubleSwap));
 }
 
 // -------------------------------------------------------------------------------------------------

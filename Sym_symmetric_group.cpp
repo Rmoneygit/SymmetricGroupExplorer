@@ -149,6 +149,8 @@ void Sym::SetToIdentity(Permutation& permutation)
 // -------------------------------------------------------------------------------------------------
 DisjointCycles Sym::GetDisjointCycles(const Permutation& permutation)
 {
+    Sym:ValidatePermutation(permutation);
+
     DisjointCycles cycles;
     std::vector<bool> visited(permutation.size(), false);
 
@@ -252,54 +254,4 @@ PermutationSet Sym::FindGeneratedSubgroup(const PermutationSet& subset)
     }
 
     return subgroup;
-}
-
-// -------------------------------------------------------------------------------------------------
-DisjointCycleCounts Sym::CountDisjointCycles(const Permutation& permutation)
-{
-    Sym::ValidatePermutation(permutation);
-
-    DisjointCycleCounts cycleCounts;
-    std::unordered_set<std::uint32_t> numsFound;
-          
-    // Traverse each disjoint cycle in the permutation
-    for (std::uint32_t currNum = 1; currNum <= permutation.size(); currNum++)
-    {
-        // If this number has already been seen in some cycle, skip.
-        if (numsFound.find(currNum) != numsFound.end())
-        {
-            continue;
-        }
-
-        // Traverse through the cycle that currNum is a part of
-        std::uint32_t cycleStart = currNum;
-        std::size_t cycleLength = 0;
-
-        do
-        {
-            // Since this is a set, if this number has already been encountered, inserting again is a no-op
-            numsFound.insert(currNum);
-
-            currNum = permutation[currNum - 1];
-
-            if (cycleLength > permutation.size())
-            {
-                throw std::exception("Iterated too many times.");
-            }
-
-            cycleLength++;
-        } while (currNum != cycleStart);
-
-        // Ignore elements which are mapped to themselves (1-cycles)
-        if (cycleLength == 1)
-            continue;
-
-        // Since we encountered a cycle of length n, increment the recorded amount of n-cycles by 1
-        // try_emplace creates an entry with value 0 if it's not there yet. If the entry is already there,
-        // it does nothing but still returns an iterator.
-        const auto [iter, inserted] = cycleCounts.try_emplace(cycleLength, 0);
-        ++iter->second;
-    }
-
-    return cycleCounts;
 }
