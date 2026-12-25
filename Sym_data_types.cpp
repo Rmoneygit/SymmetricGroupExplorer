@@ -41,6 +41,6 @@ bool Sym::PermutationLess::operator()(const Permutation& left, const Permutation
     if (longestCycleInLeft != longestCycleInRight)
         return longestCycleInLeft < longestCycleInRight;
 
-    // Use the canonical cycle notation as the final tie-break
-    return GetCycleNotationString(left) < GetCycleNotationString(right);
+    // Compare cycles in notation order, comparing their elements numerically.
+    return GetDisjointCycles(left) < GetDisjointCycles(right);
 }

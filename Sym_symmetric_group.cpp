@@ -147,65 +147,47 @@ void Sym::SetToIdentity(Permutation& permutation)
 }
 
 // -------------------------------------------------------------------------------------------------
-std::string Sym::GetCycleNotationString(const Permutation& permutation)
+DisjointCycles Sym::GetDisjointCycles(const Permutation& permutation)
 {
-    std::string cycleString = "";
-    std::unordered_set<std::uint32_t> numsFound;
+    DisjointCycles cycles;
+    std::vector<bool> visited(permutation.size(), false);
 
-    for (std::uint32_t currNum = 1; currNum <= permutation.size(); currNum++)
+    // Scanning in ascending order starts each cycle at its smallest element.
+    for (std::uint32_t start = 1; start <= permutation.size(); ++start)
     {
-        // If this number has already been seen in some cycle, skip. In general, it's completely
-        // possible and fine for a number to appear in multiple cycles. But here we will write the
-        // permutation as a product of disjoint cycles (no common elements)
-        if (numsFound.find(currNum) != numsFound.end())
-        {
+        if (visited[start - 1] || permutation[start - 1] == start)
             continue;
-        }
 
-        // If this number is unmoved by the permutation (maps to itself), skip.
-        // In cycle notation, those numbers are not written and are implied by context.
-        if (currNum == permutation[currNum - 1])
-        {
-            continue;
-        }
-
-        // Traverse through the cycle that currNum is a part of
-        std::uint32_t cycleStart = currNum;
-        cycleString += "(";
-
+        Cycle& cycle = cycles.emplace_back();
+        std::uint32_t current = start;
         do
         {
-            std::size_t iterations = 0;
+            if (current == 0 || current > permutation.size() || visited[current - 1])
+                throw std::invalid_argument("Invalid permutation cycle.");
 
-            // Since this is a set, if this number has already been encountered, inserting again is a no-op
-            numsFound.insert(currNum);
-
-            cycleString += std::to_string(currNum) + " ";
-
-            currNum = permutation[currNum - 1];
-
-            if (iterations > permutation.size())
-            {
-                throw std::exception("Failed to generate cycle notation string for permutation.");
-            }
-
-            iterations++;
-        }
-        while(currNum != cycleStart);
-
-        // After reaching the end of the cycle, close the parentheses
-        cycleString.back() = ')';
-
+            visited[current - 1] = true;
+            cycle.elements.push_back(current);
+            current = permutation[current - 1];
+        } while (current != start);
     }
 
-    // Special case: If provided the identity permutation, then the above loop skips every element.
-    // But rather than return an empty string, we should return (1).
-    if (cycleString == "")
+    return cycles;
+}
+
+// -------------------------------------------------------------------------------------------------
+std::string Sym::GetCycleNotationString(const Permutation& permutation)
+{
+    std::string cycleString;
+    for (const Cycle& cycle : GetDisjointCycles(permutation))
     {
-        cycleString = "(1)";
+        cycleString += '(';
+        for (const auto element : cycle.elements)
+            cycleString += std::to_string(element) + " ";
+
+        cycleString.back() = ')';
     }
 
-    return cycleString;
+    return cycleString.empty() ? "(1)" : cycleString;
 }
 
 // -------------------------------------------------------------------------------------------------

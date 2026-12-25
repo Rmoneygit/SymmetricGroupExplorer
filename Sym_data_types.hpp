@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <compare>
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -18,6 +19,16 @@ namespace Sym
 	using Permutation = std::vector<std::uint32_t>;
 	using PermutationVector = std::vector<Permutation>;
 	using PermutationPtrVector = std::vector<Permutation*>;
+
+	struct Cycle
+	{
+		// Elements in traversal order, e.g. { 1, 3, 5 } represents (1 3 5).
+		std::vector<std::uint32_t> elements;
+
+		auto operator<=>(const Cycle&) const = default;
+	};
+
+	using DisjointCycles = std::vector<Cycle>;
 
 	struct PermutationHash
 	{

@@ -26,6 +26,9 @@ namespace Sym
 
     void SetToIdentity(Permutation& permutation);
 
+    // Nontrivial cycles, each starting at its smallest element and ordered by that element.
+    DisjointCycles GetDisjointCycles(const Permutation& permutation);
+
     std::string GetCycleNotationString(const Permutation& permutation);
 
     void ValidatePermutation(const Permutation& permutation);

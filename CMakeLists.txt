@@ -107,6 +107,12 @@ if(BUILD_TESTING)
         "Sym_data_types.cpp"
         "Sym_symmetric_group.cpp")
 
+    set_target_properties(SymTest PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED ON
+        CXX_EXTENSIONS OFF
+    )
+
     target_link_libraries(SymTest PRIVATE GTest::gtest_main)
 
     include(GoogleTest)
