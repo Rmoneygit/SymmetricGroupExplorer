@@ -32,5 +32,8 @@ namespace Sym
 
     PermutationSet FindGeneratedSubgroup(const PermutationSet& subset);
 
+    // Returns a map which, for instance, specifies that the permutation written in cycle notation 
+    // has four 2-cycles, one 3-cycle, and nine 4-cycles. 1-cycles (unmoved elements) are not included
+    // in the response
     DisjointCycleCounts CountDisjointCycles(const Permutation& permutation);
 }

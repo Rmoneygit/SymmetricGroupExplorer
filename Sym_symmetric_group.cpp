@@ -308,6 +308,10 @@ DisjointCycleCounts Sym::CountDisjointCycles(const Permutation& permutation)
             cycleLength++;
         } while (currNum != cycleStart);
 
+        // Ignore elements which are mapped to themselves (1-cycles)
+        if (cycleLength == 1)
+            continue;
+
         const auto& iter = cycleCounts.find(cycleLength);
         std::size_t oldValue = (iter == cycleCounts.end()) ? 0 : iter->second;
         cycleCounts.insert({ cycleLength, ++oldValue });

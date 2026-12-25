@@ -9,7 +9,7 @@
 #include "Sym_symmetric_group.hpp"
 
 // -------------------------------------------------------------------------------------------------
-size_t sumCycleCount(Sym::DisjointCycleCounts cycleCounts)
+size_t sumCycleCount(const Sym::DisjointCycleCounts& cycleCounts)
 {
     size_t sum = 0;
     for (const auto& entry: cycleCounts)
@@ -34,9 +34,9 @@ bool Sym::PermutationLess::operator()(const Permutation& left, const Permutation
         return leftCycleCount < rightCycleCount;
 
     // The keys of std::map are sorted in ascending order. So the largest key,
-    // and therefore the longest cycles, is at the end of the map. So use "reverse iterator"
-    const size_t longestCycleInLeft = leftCycleCounts.rbegin()->first;
-    const size_t longestCycleInRight = rightCycleCounts.rbegin()->first;
+    // and therefore the longest cycle, is at the end of the map. So use "reverse iterator"
+    const size_t longestCycleInLeft = leftCycleCounts.empty() ? 0 : leftCycleCounts.rbegin()->first;
+    const size_t longestCycleInRight = rightCycleCounts.empty() ? 0 : rightCycleCounts.rbegin()->first;
 
     if (longestCycleInLeft != longestCycleInRight)
         return longestCycleInLeft < longestCycleInRight;
