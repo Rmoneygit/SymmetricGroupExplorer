@@ -14,22 +14,31 @@ find_package(GTest REQUIRED)
 # Set the specific ImGui version to use
 set(IMGUI_VERSION_TAG "v1.91.8")
 
-# Specify where to download backend files (e.g., ${CMAKE_BINARY_DIR}/imgui_backends)
-set(IMGUI_BACKENDS_DIR ${CMAKE_BINARY_DIR}/imgui_backends)
+# Share the ignored backend directory across build trees and clean builds.
+set(IMGUI_BACKENDS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/imgui_backends")
 
-file(MAKE_DIRECTORY ${IMGUI_BACKENDS_DIR})
+file(MAKE_DIRECTORY "${IMGUI_BACKENDS_DIR}")
 
 # Helper macro to download if file is missing
 macro(download_imgui_backend_file filename)
     set(url "https://raw.githubusercontent.com/ocornut/imgui/${IMGUI_VERSION_TAG}/backends/${filename}")
     set(dest "${IMGUI_BACKENDS_DIR}/${filename}")
-    if(NOT EXISTS ${dest})
+    if(EXISTS "${dest}")
+        file(SIZE "${dest}" backend_size)
+    else()
+        set(backend_size 0)
+    endif()
+    if(backend_size EQUAL 0)
         message(STATUS "Downloading ImGui backend file: ${filename}")
-        file(DOWNLOAD ${url} ${dest} SHOW_PROGRESS STATUS status LOG log)
+        # Publish only completed downloads to the shared directory.
+        set(temp_file "${CMAKE_CURRENT_BINARY_DIR}/${filename}.part")
+        file(DOWNLOAD "${url}" "${temp_file}" SHOW_PROGRESS STATUS status LOG log)
         list(GET status 0 status_code)
         if(NOT status_code EQUAL 0)
+            file(REMOVE "${temp_file}")
             message(FATAL_ERROR "Failed to download ${filename}: ${log}")
         endif()
+        file(RENAME "${temp_file}" "${dest}")
     endif()
 endmacro()
 
