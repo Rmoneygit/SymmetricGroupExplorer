@@ -44,11 +44,9 @@ class SymmetricGroupExplorerConan(ConanFile):
         print("Setting BISON_EXECUTABLE=" + bisonJoinedPath)
         tc.cache_variables["BISON_EXECUTABLE"] = bisonJoinedPath
 
-        # Conan package targets contain only the configuration used for this
-        # `conan install`. Visual Studio is multi-config, so provide that
-        # available configuration as the fallback for the other VS configs.
-        for configuration in ("DEBUG", "RELEASE", "RELWITHDEBINFO", "MINSIZEREL"):
-            tc.cache_variables[f"CMAKE_MAP_IMPORTED_CONFIG_{configuration}"] = build_type.capitalize()
+        # Restrict the generated solution to the configuration
+        # for which Conan installed dependencies.
+        tc.cache_variables["CMAKE_CONFIGURATION_TYPES"] = str(self.settings.build_type)
 
         tc.generate()
 

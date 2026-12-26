@@ -149,14 +149,16 @@ void Sym::SetToIdentity(Permutation& permutation)
 // -------------------------------------------------------------------------------------------------
 DisjointCycles Sym::GetDisjointCycles(const Permutation& permutation)
 {
-    Sym:ValidatePermutation(permutation);
+    ValidatePermutation(permutation);
 
     DisjointCycles cycles;
     std::vector<bool> visited(permutation.size(), false);
 
-    // Scanning in ascending order starts each cycle at its smallest element.
+    // Scan in ascending order so each cycle starts with its smallest element.
     for (std::uint32_t start = 1; start <= permutation.size(); ++start)
     {
+        // Skip symbols already encountered in a previously seen cycle, or those
+        // which map to themselves (1-cycles)
         if (visited[start - 1] || permutation[start - 1] == start)
             continue;
 
@@ -164,9 +166,6 @@ DisjointCycles Sym::GetDisjointCycles(const Permutation& permutation)
         std::uint32_t current = start;
         do
         {
-            if (current == 0 || current > permutation.size() || visited[current - 1])
-                throw std::invalid_argument("Invalid permutation cycle.");
-
             visited[current - 1] = true;
             cycle.elements.push_back(current);
             current = permutation[current - 1];
@@ -202,7 +201,7 @@ void Sym::ValidatePermutation(const Permutation& permutation)
 
     for (std::uint32_t element : permutation)
     {
-        if (element > permutation.size())
+        if (element == 0 || element > permutation.size())
             throw std::invalid_argument("Permutation maps to a symbol outside its domain.");
 
         if (seenBefore[element - 1])

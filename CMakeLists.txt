@@ -14,7 +14,7 @@ find_package(GTest REQUIRED)
 # Set the specific ImGui version to use
 set(IMGUI_VERSION_TAG "v1.91.8")
 
-# Share the ignored backend directory across build trees and clean builds.
+# Share the backend directory (ignored by git) across build trees and clean builds.
 set(IMGUI_BACKENDS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/imgui_backends")
 
 file(MAKE_DIRECTORY "${IMGUI_BACKENDS_DIR}")
@@ -30,7 +30,9 @@ macro(download_imgui_backend_file filename)
     endif()
     if(backend_size EQUAL 0)
         message(STATUS "Downloading ImGui backend file: ${filename}")
-        # Publish only completed downloads to the shared directory.
+        # Download into a temporary file first and then copy into the final file
+        # if the download succeeds. The .part file extension is a common convention
+        # for incomplete downloads.
         set(temp_file "${CMAKE_CURRENT_BINARY_DIR}/${filename}.part")
         file(DOWNLOAD "${url}" "${temp_file}" SHOW_PROGRESS STATUS status LOG log)
         list(GET status 0 status_code)
@@ -107,6 +109,7 @@ add_custom_command(TARGET SymmetricGroupExplorer POST_BUILD
         "$<TARGET_FILE_DIR:SymmetricGroupExplorer>/assets"
 )
 
+# Build target for unit test suite
 include(CTest)
 
 if(BUILD_TESTING)
