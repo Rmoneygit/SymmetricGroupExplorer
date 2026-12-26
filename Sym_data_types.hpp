@@ -1,13 +1,15 @@
 /*
     Author: Ryan Patrick
-    Timestamp: Jun-26-2025
+    Timestamp: 26-Jun-2025
     Purpose: Type declarations for the core code
  */
 
 #pragma once
 
+#include <compare>
 #include <cstdint>
 #include <functional>
+#include <set>
 #include <vector>
 #include <unordered_set>
 
@@ -16,6 +18,16 @@ namespace Sym
 	using Permutation = std::vector<std::uint32_t>;
 	using PermutationVector = std::vector<Permutation>;
 	using PermutationPtrVector = std::vector<Permutation*>;
+
+	struct Cycle
+	{
+		// Elements in traversal order, e.g. { 1, 3, 5 } represents (1 3 5).
+		std::vector<std::uint32_t> elements;
+
+		auto operator<=>(const Cycle&) const = default;
+	};
+
+	using DisjointCycles = std::vector<Cycle>;
 
 	struct PermutationHash
 	{
@@ -43,4 +55,11 @@ namespace Sym
 	};
 
 	using PermutationUnorderedSet = std::unordered_set<Permutation, PermutationHash>;
+
+	struct PermutationLess
+	{
+		bool operator()(const Permutation& left, const Permutation& right) const;
+	};
+
+	using PermutationSet = std::set<Permutation, PermutationLess>;
 }

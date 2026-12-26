@@ -19,6 +19,7 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <set>
 #include <stdexcept>
 
 using namespace Sym;
@@ -179,6 +180,34 @@ void Sym::ResizeAllToMax(PermutationUnorderedSet& permSet)
     // changes their hash value and can leave them in the wrong bucket. So
     // build up a new set and then swap them.
     PermutationUnorderedSet resizedPermSet;
+    for (const Permutation& perm : permSet)
+    {
+        Permutation resizedPerm = perm;
+        for (size_t i = resizedPerm.size(); i < maxSize; i++)
+        {
+            resizedPerm.push_back(static_cast<std::uint32_t>(i + 1));
+        }
+
+        resizedPermSet.insert(resizedPerm);
+    }
+
+    permSet.swap(resizedPermSet);
+}
+
+// -------------------------------------------------------------------------------------------------
+void Sym::ResizeAllToMax(PermutationSet& permSet)
+{
+    size_t maxSize = 1;
+    for (Permutation perm : permSet)
+    {
+        if (perm.size() > maxSize)
+            maxSize = perm.size();
+    }
+
+    // Can't safely mutate elements of the set, since doing so
+    // changes their hash value and can leave them in the wrong bucket. So
+    // build up a new set and then swap them.
+    PermutationSet resizedPermSet;
     for (const Permutation& perm : permSet)
     {
         Permutation resizedPerm = perm;
