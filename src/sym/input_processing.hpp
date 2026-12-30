@@ -7,7 +7,7 @@
 #pragma once
 
  // Normal includes
-#include "Sym_data_types.hpp"
+#include "sym/data_types.hpp"
 
 // C++ Standard Library includes
 #include <string>

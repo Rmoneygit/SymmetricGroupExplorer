@@ -6,14 +6,13 @@
 
 %option noyywrap
 %option nodefault
-%option header-file="cycle_notation_scanner.hpp"
 
 %{
 #include <cstdlib>
 #include <sstream>
 #include <stdexcept>
-#include "cycle_notation_parser.hpp"
-#include "Sym_cycle_notation_parser.hpp"
+#include "generated/cycle_notation_parser.generated.hpp"
+#include "sym/cycle_notation_parser.hpp"
 %}
 
 %%

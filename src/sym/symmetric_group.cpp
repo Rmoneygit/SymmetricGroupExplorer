@@ -13,8 +13,8 @@
 #include <stdexcept>
 #include <unordered_set>
 
-#include "Sym_data_types.hpp"
-#include "Sym_symmetric_group.hpp"
+#include "sym/data_types.hpp"
+#include "sym/symmetric_group.hpp"
 
 using namespace Sym;
 

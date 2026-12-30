@@ -4,7 +4,7 @@
     Purpose: Tests for routines for core algorithms dealing with the symmetric group.
  */
 
-#include "Sym_symmetric_group.hpp"
+#include "sym/symmetric_group.hpp"
 #include <gtest/gtest.h>
 
 #include <stdexcept>

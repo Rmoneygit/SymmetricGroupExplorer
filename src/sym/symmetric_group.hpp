@@ -10,7 +10,7 @@
 #include <string>
 #include <unordered_set>
 
-#include "Sym_data_types.hpp"
+#include "sym/data_types.hpp"
 
 namespace Sym
 {

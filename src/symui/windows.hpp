@@ -11,8 +11,8 @@
 #include "imgui_internal.h"
 
 // Normal Includes
-#include "SymUI_data_types.hpp"
-#include "Sym_data_types.hpp"
+#include "symui/data_types.hpp"
+#include "sym/data_types.hpp"
 
 // C++ Standard Library includes
 #include <cstdint>

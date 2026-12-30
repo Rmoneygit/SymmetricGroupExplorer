@@ -13,13 +13,13 @@
 #include <cpptrace/from_current_macros.hpp>
 
 // Normal includes
-#include "Sym_data_types.hpp"
-#include "Sym_errors.hpp"
-#include "Sym_input_processing.hpp"
-#include "Sym_symmetric_group.hpp"
-#include "SymUI_data_types.hpp"
-#include "SymUI_error_presentation.hpp"
-#include "SymUI_windows.hpp"
+#include "sym/data_types.hpp"
+#include "sym/errors.hpp"
+#include "sym/input_processing.hpp"
+#include "sym/symmetric_group.hpp"
+#include "symui/data_types.hpp"
+#include "symui/error_presentation.hpp"
+#include "symui/windows.hpp"
 
 // C++ Standard library includes
 #include <cinttypes>

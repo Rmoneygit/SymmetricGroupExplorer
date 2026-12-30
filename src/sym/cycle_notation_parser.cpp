@@ -4,8 +4,8 @@
     Purpose: Definitions of routines for use by the cycle notation parser
  */
 
-#include "Sym_cycle_notation_parser.hpp"
-#include "Sym_symmetric_group.hpp"
+#include "sym/cycle_notation_parser.hpp"
+#include "sym/symmetric_group.hpp"
 
 #include <iostream>
 #include <sstream>

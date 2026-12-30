@@ -4,7 +4,7 @@
     Purpose: Tests for the ordering defined for PermutationSet
  */
 
-#include "Sym_data_types.hpp"
+#include "sym/data_types.hpp"
 #include <gtest/gtest.h>
 
  // -------------------------------------------------------------------------------------------------

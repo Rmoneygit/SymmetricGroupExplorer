@@ -10,7 +10,7 @@
 #include <cpptrace/from_current.hpp>
 
 // Normal includes
-#include "Sym_errors.hpp"
+#include "sym/errors.hpp"
 
 // Standard library includes
 #include <exception>

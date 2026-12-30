@@ -6,11 +6,11 @@
 
 %{
 #include <iostream>
-#include "cycle_notation_scanner.hpp"
-#include "Sym_cycle_notation_parser.hpp"
-#include "Sym_data_types.hpp"
-#include "Sym_input_processing.hpp"
-#include "Sym_symmetric_group.hpp"
+#include "generated/cycle_notation_scanner.hpp"
+#include "sym/cycle_notation_parser.hpp"
+#include "sym/data_types.hpp"
+#include "sym/input_processing.hpp"
+#include "sym/symmetric_group.hpp"
 
 /* Interface to the scanner*/
 void yyerror(Sym::Permutation&, const char* s);
@@ -18,8 +18,8 @@ void yyerror(Sym::Permutation&, const char* s);
 %}
 
 %code requires {
-#include "Sym_cycle_notation_parser.hpp"
-#include "Sym_data_types.hpp"
+#include "sym/cycle_notation_parser.hpp"
+#include "sym/data_types.hpp"
 }
 
 %parse-param { Sym::Permutation& result }

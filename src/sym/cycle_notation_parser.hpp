@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "Sym_data_types.hpp"
+#include "sym/data_types.hpp"
 
 namespace Sym
 {

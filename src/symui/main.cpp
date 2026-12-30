@@ -1,7 +1,7 @@
 /*
     Author: Ryan Patrick
     Timestamp: Sep-21-2024
-    Purpose: SymmetricGroupExplorer_main.cpp : Defines the entry point for the application.
+    Purpose: main.cpp : Defines the entry point for the application.
  */
 
 // Windows includes
@@ -17,7 +17,7 @@
 #include <dxgi1_4.h>
 
 // Normal includes
-#include "SymUI_windows.hpp"
+#include "symui/windows.hpp"
 
 // Standard C++ library includes
 #include <iostream>

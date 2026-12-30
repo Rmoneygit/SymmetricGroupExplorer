@@ -5,8 +5,8 @@
  */
 
  // Normal includes
-#include "Sym_data_types.hpp"
-#include "Sym_symmetric_group.hpp"
+#include "sym/data_types.hpp"
+#include "sym/symmetric_group.hpp"
 
 // -------------------------------------------------------------------------------------------------
 static std::size_t longestCycleLength(const Sym::DisjointCycles& cycles)
