@@ -50,24 +50,24 @@ download_imgui_backend_file("imgui_impl_win32.h")
 download_imgui_backend_file("imgui_impl_dx12.cpp")
 download_imgui_backend_file("imgui_impl_dx12.h")
 
-flex_target(CycleNotationScanner cycle_notation_scanner.l ${CMAKE_CURRENT_BINARY_DIR}/cycle_notation_scanner.cpp OPTIONS --wincompat)
-bison_target(CycleNotationParser cycle_notation_parser.y ${CMAKE_CURRENT_BINARY_DIR}/cycle_notation_parser.cpp)
+flex_target(CycleNotationScanner src/sym/cycle_notation_scanner.l ${CMAKE_CURRENT_BINARY_DIR}/cycle_notation_scanner.cpp OPTIONS --wincompat)
+bison_target(CycleNotationParser src/sym/cycle_notation_parser.y ${CMAKE_CURRENT_BINARY_DIR}/cycle_notation_parser.cpp)
 add_flex_bison_dependency(CycleNotationScanner CycleNotationParser)
 
 message("FLEX_CycleNotationScanner_OUTPUTS: " + ${FLEX_CycleNotationScanner_OUTPUTS})
 message("BISON_CycleNotationParser_OUTPUTS: " + ${BISON_CycleNotationParser_OUTPUTS})
 
 # Add the executable, including the backend files
-add_executable(SymmetricGroupExplorer "SymmetricGroupExplorer_main.cpp"
+add_executable(SymmetricGroupExplorer "src/symui/SymmetricGroupExplorer_main.cpp"
                   ${IMGUI_BACKENDS_DIR}/imgui_impl_win32.cpp
                   ${IMGUI_BACKENDS_DIR}/imgui_impl_dx12.cpp
-                  "Sym_errors.cpp"
-                  "Sym_symmetric_group.cpp"
-                  "Sym_input_processing.cpp" 
-                  "SymUI_windows.cpp"
-                  "SymUI_error_presentation.cpp"
-                  "Sym_cycle_notation_parser.cpp"
-                  "Sym_data_types.cpp"
+                  "src/sym/Sym_errors.cpp"
+                  "src/sym/Sym_symmetric_group.cpp"
+                  "src/sym/Sym_input_processing.cpp"
+                  "src/symui/SymUI_windows.cpp"
+                  "src/symui/SymUI_error_presentation.cpp"
+                  "src/sym/Sym_cycle_notation_parser.cpp"
+                  "src/sym/Sym_data_types.cpp"
                   ${FLEX_CycleNotationScanner_OUTPUTS}
                   ${BISON_CycleNotationParser_OUTPUTS}
               )
@@ -76,7 +76,9 @@ target_link_libraries(SymmetricGroupExplorer PRIVATE imgui::imgui cpptrace::cppt
 
 # Add include directories for ImGui backends
 target_include_directories(SymmetricGroupExplorer PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/symui
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/sym
     ${CMAKE_CURRENT_BINARY_DIR}
     ${IMGUI_BACKENDS_DIR}
 )
@@ -116,8 +118,8 @@ if(BUILD_TESTING)
     add_executable(SymTest
         "test/PermutationOrdering.cpp"
         "test/SymmetricGroup.cpp"
-        "Sym_data_types.cpp"
-        "Sym_symmetric_group.cpp")
+        "src/sym/Sym_data_types.cpp"
+        "src/sym/Sym_symmetric_group.cpp")
 
     set_target_properties(SymTest PROPERTIES
         CXX_STANDARD 23
@@ -133,6 +135,7 @@ if(BUILD_TESTING)
     # Add include directories
     target_include_directories(SymTest PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/sym
         ${CMAKE_CURRENT_BINARY_DIR}
     )
 endif()
