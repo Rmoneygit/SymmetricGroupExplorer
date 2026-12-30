@@ -632,7 +632,7 @@ void SymUI::SubgroupsWindow(bool& showWindow)
     
     ImGui::Begin("Subgroups", &showWindow, ImGuiWindowFlags_MenuBar);
 
-    ImGui::InputText("##hidden Generators Cycle Input", rawGeneratorInput, 90);
+    ImGui::InputText("##hidden Generators Cycle Input", rawGeneratorInput, sizeof(rawGeneratorInput));
 
     if (ImGui::Button("Find Generated Subgroup"))
     {
@@ -674,7 +674,17 @@ void SymUI::SubgroupsWindow(bool& showWindow)
     ImGui::Spacing();
 
     ImGui::Text("Generated Subgroup");
-    ImGui::Text(generatedSubgroupStr.c_str());
+
+    // Use ImGui::InputText so that the output is selectable. But make it read-only.
+    // Make it look like ordinary "Imgui::Text" with no input field background, border, and padding
+    ImGui::PushStyleColor(ImGuiCol_FrameBg, IM_COL32(0, 0, 0, 0));
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0.0f, 0.0f));
+    ImGui::SetNextItemWidth(-1.0f);
+    ImGui::InputText("##GeneratedSubgroup", generatedSubgroupStr.data(),
+                     generatedSubgroupStr.size() + 1, ImGuiInputTextFlags_ReadOnly);
+    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor();
     ImGui::Text("Order");
     ImGui::Text(generatedSubgroupSizeStr.c_str());
 
